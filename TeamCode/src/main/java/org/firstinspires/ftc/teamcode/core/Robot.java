@@ -16,6 +16,7 @@ public final class Robot {
         public long nowNanos;
         public long periodNanos;
         public boolean timingValid;
+        public long followerNanos = -1;
 
         public double dtSeconds() {
             return periodNanos * 1e-9;
@@ -108,6 +109,7 @@ public final class Robot {
         cycle.sequence++;
         cycle.startNanos = cycle.nowNanos = start;
         cycle.periodNanos = previousCycle ? start - previousStart : 0;
+        cycle.followerNanos = -1;
         cycle.timingValid = previousCycle && cycle.periodNanos > 0 && cycle.periodNanos <= maxPeriodNanos;
         boolean badPeriod = previousCycle && !cycle.timingValid;
         previousStart = start;
@@ -154,6 +156,7 @@ public final class Robot {
             fail(e);
         } finally {
             long duration = clock.nowNanos() - start;
+            phases[Metric.PEDRO.ordinal()] = cycle.followerNanos;
             profiler.add(profilePhases ? phases : null, duration, cycle.periodNanos);
             try {
                 plant.recordTiming(cycle, phases, duration, profiler.isOverrun(duration, cycle.periodNanos));

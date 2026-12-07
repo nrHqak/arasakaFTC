@@ -5,7 +5,7 @@ import java.util.Arrays;
 /** Rolling work periods with cumulative miss counters. Sorting runs only on explicit reporting. */
 public final class LoopProfiler {
     public enum Metric {
-        WORK, PERIOD, CACHE, READ, LOCALIZE, COMMANDS, COMPUTE, WRITE, LOG, TELEMETRY
+        WORK, PERIOD, CACHE, READ, LOCALIZE, COMMANDS, COMPUTE, WRITE, LOG, TELEMETRY, PEDRO
     }
 
     public static final class Summary {

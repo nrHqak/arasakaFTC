@@ -37,7 +37,7 @@ Dependencies point inward from SDK adapters to typed interfaces. The diagram sho
 | `commands/`, `targeting/` | Shoot transaction, autonomous action composition and calibrated stationary table |
 | `diagnostics/`, `TeamCode/src/test/java/` (module-level tests) | Bounded profiling and traces, bench sequences, deterministic unit verification |
 
-The implemented drive owner uses FTC SDK raw power and SDK Pinpoint pose acquisition. The path-action interface is ready for a qualified follower. Mechanism binding and game route construction are explicit in the local build configuration. The [implementation guide](../implementation.md) lists the enabled entry points and physical prerequisites.
+The implemented drive owner uses FTC SDK raw power and SDK Pinpoint acquisition. Pedro 3 consumes a read-only view of the Pinpoint snapshot and publishes one bounded drive intent in the autonomous action frame. The existing stop check and drive committer apply the output. Mechanism binding and game route construction require a reviewed local build configuration. The [implementation guide](../implementation.md) lists the entry points and physical prerequisites.
 
 ## Lifecycle and recovery
 

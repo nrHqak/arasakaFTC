@@ -1,0 +1,1357 @@
+{
+  "schema_version": 1,
+  "source": {
+    "file": "Edgerunner.step",
+    "exported": "2026-12-05T21:14:10+05:00",
+    "sha256": "7eca2905cd468f3c4f3c91607a4ffee9f0b255373de086c91d8b4222c19bc17a",
+    "step_schema": "AP214",
+    "root_product_definition": 4320906
+  },
+  "status": "CAD_NOMINAL_NOT_HARDWARE_VERIFIED",
+  "frame": {
+    "origin": "midpoint of the four drive wheel axes projected to nominal floor; CAD (0,0,0)",
+    "transform_robot_from_cad": "x=-Ycad; y=Xcad; z=Zcad",
+    "positive": "forward, left, up; CCW yaw",
+    "orientation_evidence": "FRONT MECANUM is at CAD negative Y, LEFT HALF at CAD positive X; confirm on as-built robot",
+    "length_unit": "mm"
+  },
+  "drivetrain": {
+    "wheel_centers_robot_mm": {
+      "front_left": [
+        93,
+        143.33,
+        52
+      ],
+      "front_right": [
+        93,
+        -143.33,
+        52
+      ],
+      "rear_left": [
+        -93,
+        143.33,
+        52
+      ],
+      "rear_right": [
+        -93,
+        -143.33,
+        52
+      ]
+    },
+    "wheelbase_mm": 186.0,
+    "track_width_mm": 286.66,
+    "nominal_wheel_diameter_mm": 104.0,
+    "wheel_diameter_basis": "goBILDA SKU 3625-0100-0104 and CAD axle height 52 mm; verify actual rolling diameter",
+    "motor_cad_label": "Go_BILDA_435RPM v2",
+    "motor_count": 4,
+    "motor_pulley_teeth": 28,
+    "wheel_pulley_teeth": 24,
+    "wheel_turns_per_gearbox_output_turn": 1.1666666666666667,
+    "ratio_status": "CAD inference from pulley names and positions; confirm belt routing and actual gearing",
+    "theoretical_unloaded_wheel_rpm": 507.5,
+    "theoretical_unloaded_linear_speed_mps": 2.7635543376078213
+  },
+  "localization": {
+    "device_cad_name": "pinpoint v2",
+    "pod_cad_model": "3110-0001-0002",
+    "pod_model_nominal_diameter_mm": 32,
+    "forward_pod": {
+      "occurrence": 34775,
+      "wheel_center_robot_mm": [
+        -65,
+        95,
+        16
+      ],
+      "axle_robot": [
+        0,
+        1,
+        0
+      ],
+      "offset_y_mm": 95
+    },
+    "strafe_pod": {
+      "occurrence": 34745,
+      "wheel_center_robot_mm": [
+        -61,
+        -90.5,
+        16
+      ],
+      "axle_robot": [
+        1,
+        0,
+        0
+      ],
+      "offset_x_mm": -61
+    },
+    "pinpoint_nominal_x_pod_offset_mm": 95,
+    "pinpoint_nominal_y_pod_offset_mm": -61,
+    "directions": null,
+    "ticks_per_mm": null,
+    "hardware_map_name": null,
+    "note": "Wheel assembly origins corroborated by symmetric local geometry of core #4321478; offsets refer to nominal chassis centre, not measured centre of rotation. Encoder signs and actual offsets remain unverified."
+  },
+  "shooter": {
+    "cad_motor_count": 2,
+    "motor_cad_label": "REV HD HEX motor v1",
+    "coupled_axis_inferred": true,
+    "axis_robot_mm": [
+      -57.156852,
+      0,
+      230.587
+    ],
+    "axis_direction_robot": [
+      0,
+      1,
+      0
+    ],
+    "rhino_wheel_diameter_mm": 72,
+    "rhino_wheel_cylinder_entity": 1189916,
+    "disc_outer_diameter_mm": 55,
+    "disc_cylinder_entity": 1190382,
+    "effective_contact_diameter_mm": null,
+    "motor_to_flywheel_ratio": null,
+    "encoder_ticks_per_rev": null,
+    "note": "Two opposing motors, adapters and hex shaft are coaxial. Confirm mechanical coupling, actual contact surface, motor gearing and direction. Current SDK PIDF configuration rejects a follower motor; do not bypass this restriction."
+  },
+  "turret": {
+    "axis_robot_mm": [
+      0,
+      0,
+      165
+    ],
+    "axis_direction_robot": [
+      0,
+      0,
+      1
+    ],
+    "reference_cylinder_entity": 1198266,
+    "plate_bore_diameter_mm": 75,
+    "angular_range_deg": null,
+    "servo_mapping": null
+  },
+  "transfer": {
+    "cad_assembly": "INTAKE- TRANSFER",
+    "feed_timing": null,
+    "exit_sensor": null
+  },
+  "unknown_hardware": [
+    "hub roles and ports",
+    "SDK hardware map names",
+    "actual motor gearbox/encoder counts",
+    "motor directions",
+    "servo safe positions and limits",
+    "Pinpoint scale, signs, firmware and age",
+    "measured mass/inertia",
+    "actual wheel radius under load",
+    "Pedro velocity/acceleration/deceleration/gains",
+    "shooter contact radius, transfer behavior, gains"
+  ],
+  "evidence": [
+    {
+      "id": 33547,
+      "definition": 4320912,
+      "name": "3625-0100-0104 v1(Mirror)",
+      "path": [
+        "LEFT HALF:1",
+        "REAR MECANUM:1",
+        "3625-0100-0104 v1(Mirror):1"
+      ],
+      "position_mm": [
+        143.33,
+        93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          -0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -93.0,
+        143.33,
+        52.0
+      ]
+    },
+    {
+      "id": 33553,
+      "definition": 4320964,
+      "name": "HTD3.0 Pulley 24_T 6.0mm_Belt(Mirror)",
+      "path": [
+        "LEFT HALF:1",
+        "REAR MECANUM:1",
+        "HTD3.0 Pulley 24_T 6.0mm_Belt(Mirror):1"
+      ],
+      "position_mm": [
+        164.5,
+        93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -93.0,
+        164.5,
+        52.0
+      ]
+    },
+    {
+      "id": 33612,
+      "definition": 4320966,
+      "name": "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt(Mirror)",
+      "path": [
+        "LEFT HALF:1",
+        "MOTORS:1",
+        "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt(Mirror):1"
+      ],
+      "position_mm": [
+        164.5,
+        20.0,
+        28.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -20.0,
+        164.5,
+        28.0
+      ]
+    },
+    {
+      "id": 33613,
+      "definition": 4320967,
+      "name": "Go_BILDA_435RPM v2(Mirror)",
+      "path": [
+        "LEFT HALF:1",
+        "MOTORS:1",
+        "Go_BILDA_435RPM v2(Mirror):1"
+      ],
+      "position_mm": [
+        48.26462,
+        57.170728,
+        39.078429
+      ],
+      "rotation": [
+        [
+          -0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -57.170728,
+        48.26462,
+        39.078429
+      ]
+    },
+    {
+      "id": 33614,
+      "definition": 4320984,
+      "name": "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt",
+      "path": [
+        "LEFT HALF:1",
+        "MOTORS:1",
+        "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt:1"
+      ],
+      "position_mm": [
+        164.5,
+        -20.0,
+        28.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        20.0,
+        164.5,
+        28.0
+      ]
+    },
+    {
+      "id": 33615,
+      "definition": 4320985,
+      "name": "Go_BILDA_435RPM v2",
+      "path": [
+        "LEFT HALF:1",
+        "MOTORS:1",
+        "Go_BILDA_435RPM v2:1"
+      ],
+      "position_mm": [
+        48.26462,
+        -57.170728,
+        39.078429
+      ],
+      "rotation": [
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        57.170728,
+        48.26462,
+        39.078429
+      ]
+    },
+    {
+      "id": 33791,
+      "definition": 4321010,
+      "name": "3625-0100-0104 v1",
+      "path": [
+        "LEFT HALF:1",
+        "FRONT MECANUM:1",
+        "3625-0100-0104 v1:1"
+      ],
+      "position_mm": [
+        143.33,
+        -93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        93.0,
+        143.33,
+        52.0
+      ]
+    },
+    {
+      "id": 33792,
+      "definition": 4321059,
+      "name": "HTD3.0 Pulley 24_T 6.0mm_Belt",
+      "path": [
+        "LEFT HALF:1",
+        "FRONT MECANUM:1",
+        "HTD3.0 Pulley 24_T 6.0mm_Belt:1"
+      ],
+      "position_mm": [
+        164.5,
+        -93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        93.0,
+        164.5,
+        52.0
+      ]
+    },
+    {
+      "id": 33908,
+      "definition": 4321087,
+      "name": "3601_Series_Rhino_Wheel_14mm_B v2",
+      "path": [
+        "UNDERSHOOTER v2:1",
+        "FLYWHEEL + MOTOR:1",
+        "3601_Series_Rhino_Wheel_14mm_B v2:1"
+      ],
+      "position_mm": [
+        -16.0,
+        57.156852,
+        230.587
+      ],
+      "rotation": [
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -57.156852,
+        -16.0,
+        230.587
+      ]
+    },
+    {
+      "id": 33909,
+      "definition": 4321088,
+      "name": "HD HEX MOTOR ASSEMBLY v1",
+      "path": [
+        "UNDERSHOOTER v2:1",
+        "FLYWHEEL + MOTOR:1",
+        "HD HEX MOTOR ASSEMBLY v1:1"
+      ],
+      "position_mm": [
+        99.867786,
+        65.51699,
+        202.337815
+      ],
+      "rotation": [
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -65.51699,
+        99.867786,
+        202.337815
+      ]
+    },
+    {
+      "id": 33878,
+      "definition": 4321100,
+      "name": "REV-to-hex shaft adapter v1",
+      "path": [
+        "UNDERSHOOTER v2:1",
+        "FLYWHEEL + MOTOR:1",
+        "HD HEX MOTOR ASSEMBLY v1:1",
+        "REV-to-hex shaft adapter v1:1"
+      ],
+      "position_mm": [
+        41.5,
+        57.156852,
+        230.587
+      ],
+      "rotation": [
+        [
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -57.156852,
+        41.5,
+        230.587
+      ]
+    },
+    {
+      "id": 33911,
+      "definition": 4321112,
+      "name": "Flywheel",
+      "path": [
+        "UNDERSHOOTER v2:1",
+        "FLYWHEEL + MOTOR:1",
+        "Flywheel:1"
+      ],
+      "position_mm": [
+        0.0,
+        32.156852,
+        180.587
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -32.156852,
+        0.0,
+        180.587
+      ]
+    },
+    {
+      "id": 33925,
+      "definition": 4321113,
+      "name": "HD HEX MOTOR ASSEMBLY v1(Mirror)",
+      "path": [
+        "UNDERSHOOTER v2:1",
+        "FLYWHEEL + MOTOR:1",
+        "HD HEX MOTOR ASSEMBLY v1(Mirror):1"
+      ],
+      "position_mm": [
+        -99.867786,
+        65.51699,
+        202.337815
+      ],
+      "rotation": [
+        [
+          0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -65.51699,
+        -99.867786,
+        202.337815
+      ]
+    },
+    {
+      "id": 33907,
+      "definition": 4321125,
+      "name": "REV-to-hex shaft adapter v1(Mirror)",
+      "path": [
+        "UNDERSHOOTER v2:1",
+        "FLYWHEEL + MOTOR:1",
+        "HD HEX MOTOR ASSEMBLY v1(Mirror):1",
+        "REV-to-hex shaft adapter v1(Mirror):1"
+      ],
+      "position_mm": [
+        -41.5,
+        57.156852,
+        230.587
+      ],
+      "rotation": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -57.156852,
+        -41.5,
+        230.587
+      ]
+    },
+    {
+      "id": 33953,
+      "definition": 4321143,
+      "name": "HOOD",
+      "path": [
+        "UNDERSHOOTER v2:1",
+        "HOOD:1"
+      ],
+      "position_mm": [
+        0.0,
+        32.156852,
+        184.0
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -32.156852,
+        0.0,
+        184.0
+      ]
+    },
+    {
+      "id": 34113,
+      "definition": 4321161,
+      "name": "3625-0100-0104 v1(Mirror)(Mirror)",
+      "path": [
+        "RIGHT HALF:1",
+        "REAR MECANUM(Mirror):1",
+        "3625-0100-0104 v1(Mirror)(Mirror):1"
+      ],
+      "position_mm": [
+        -143.33,
+        93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -93.0,
+        -143.33,
+        52.0
+      ]
+    },
+    {
+      "id": 34119,
+      "definition": 4321212,
+      "name": "HTD3.0 Pulley 24_T 6.0mm_Belt(Mirror)(Mirror)",
+      "path": [
+        "RIGHT HALF:1",
+        "REAR MECANUM(Mirror):1",
+        "HTD3.0 Pulley 24_T 6.0mm_Belt(Mirror)(Mirror):1"
+      ],
+      "position_mm": [
+        -164.5,
+        93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          -0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -93.0,
+        -164.5,
+        52.0
+      ]
+    },
+    {
+      "id": 34178,
+      "definition": 4321214,
+      "name": "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt(Mirror)(Mirror)",
+      "path": [
+        "RIGHT HALF:1",
+        "MOTORS(Mirror):1",
+        "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt(Mirror)(Mirror):1"
+      ],
+      "position_mm": [
+        -164.5,
+        20.0,
+        28.0
+      ],
+      "rotation": [
+        [
+          -0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -20.0,
+        -164.5,
+        28.0
+      ]
+    },
+    {
+      "id": 34179,
+      "definition": 4321215,
+      "name": "Go_BILDA_435RPM v2(Mirror)(Mirror)",
+      "path": [
+        "RIGHT HALF:1",
+        "MOTORS(Mirror):1",
+        "Go_BILDA_435RPM v2(Mirror)(Mirror):1"
+      ],
+      "position_mm": [
+        -48.26462,
+        57.170728,
+        39.078429
+      ],
+      "rotation": [
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -57.170728,
+        -48.26462,
+        39.078429
+      ]
+    },
+    {
+      "id": 34180,
+      "definition": 4321232,
+      "name": "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt(Mirror) (1)",
+      "path": [
+        "RIGHT HALF:1",
+        "MOTORS(Mirror):1",
+        "HTD3.0 Pulley 28_T 6.000000000000001mm_Belt(Mirror) (1):1"
+      ],
+      "position_mm": [
+        -164.5,
+        -20.0,
+        28.0
+      ],
+      "rotation": [
+        [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        20.0,
+        -164.5,
+        28.0
+      ]
+    },
+    {
+      "id": 34181,
+      "definition": 4321233,
+      "name": "Go_BILDA_435RPM v2(Mirror) (1)",
+      "path": [
+        "RIGHT HALF:1",
+        "MOTORS(Mirror):1",
+        "Go_BILDA_435RPM v2(Mirror) (1):1"
+      ],
+      "position_mm": [
+        -48.26462,
+        -57.170728,
+        39.078429
+      ],
+      "rotation": [
+        [
+          0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        57.170728,
+        -48.26462,
+        39.078429
+      ]
+    },
+    {
+      "id": 34356,
+      "definition": 4321258,
+      "name": "3625-0100-0104 v1(Mirror) (1)",
+      "path": [
+        "RIGHT HALF:1",
+        "FRONT MECANUM(Mirror):1",
+        "3625-0100-0104 v1(Mirror) (1):1"
+      ],
+      "position_mm": [
+        -143.33,
+        -93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        93.0,
+        -143.33,
+        52.0
+      ]
+    },
+    {
+      "id": 34357,
+      "definition": 4321306,
+      "name": "HTD3.0 Pulley 24_T 6.0mm_Belt(Mirror) (1)",
+      "path": [
+        "RIGHT HALF:1",
+        "FRONT MECANUM(Mirror):1",
+        "HTD3.0 Pulley 24_T 6.0mm_Belt(Mirror) (1):1"
+      ],
+      "position_mm": [
+        -164.5,
+        -93.0,
+        52.0
+      ],
+      "rotation": [
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        93.0,
+        -164.5,
+        52.0
+      ]
+    },
+    {
+      "id": 34864,
+      "definition": 4321312,
+      "name": "Control Hub v2",
+      "path": [
+        "Control Hub v2:1"
+      ],
+      "position_mm": [
+        52.000038,
+        106.623648,
+        83.759194
+      ],
+      "rotation": [
+        [
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -106.623648,
+        52.000038,
+        83.759194
+      ]
+    },
+    {
+      "id": 34865,
+      "definition": 4321312,
+      "name": "Control Hub v2",
+      "path": [
+        "Control Hub v2:2"
+      ],
+      "position_mm": [
+        -51.999962,
+        106.623648,
+        83.759194
+      ],
+      "rotation": [
+        [
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -106.623648,
+        -51.999962,
+        83.759194
+      ]
+    },
+    {
+      "id": 34867,
+      "definition": 4321322,
+      "name": "INTAKE- TRANSFER",
+      "path": [
+        "INTAKE- TRANSFER:1"
+      ],
+      "position_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 34873,
+      "definition": 4321393,
+      "name": "Turret plate",
+      "path": [
+        "Turret plate:1"
+      ],
+      "position_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 34874,
+      "definition": 4321394,
+      "name": "SERVO TURRET",
+      "path": [
+        "SERVO TURRET:1"
+      ],
+      "position_mm": [
+        0.0,
+        -8.7,
+        -10.0
+      ],
+      "rotation": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        8.7,
+        0.0,
+        -10.0
+      ]
+    },
+    {
+      "id": 34883,
+      "definition": 4321428,
+      "name": "pinpoint v2",
+      "path": [
+        "pinpoint v2:1"
+      ],
+      "position_mm": [
+        -94.5,
+        61.0,
+        77.4
+      ],
+      "rotation": [
+        [
+          -1.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -61.0,
+        -94.5,
+        77.4
+      ]
+    },
+    {
+      "id": 34746,
+      "definition": 4321480,
+      "name": "3110-0001-0002-V1.0 wheel adap v3",
+      "path": [
+        "3110-0001-0002 (0\\X\\B0) (FOR \\X\\D896mm DRIVE WHEELS) v1:1",
+        "3110-0001-0002-V1.0 wheel adap v3:1"
+      ],
+      "position_mm": [
+        -90.5,
+        57.0,
+        16.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -57.0,
+        -90.5,
+        16.0
+      ]
+    },
+    {
+      "id": 34776,
+      "definition": 4321480,
+      "name": "3110-0001-0002-V1.0 wheel adap v3",
+      "path": [
+        "3110-0001-0002 (0\\X\\B0) (FOR \\X\\D896mm DRIVE WHEELS) v1:2",
+        "3110-0001-0002-V1.0 wheel adap v3:1"
+      ],
+      "position_mm": [
+        99.0,
+        65.0,
+        16.0
+      ],
+      "rotation": [
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -65.0,
+        99.0,
+        16.0
+      ]
+    },
+    {
+      "id": 34745,
+      "definition": 4321459,
+      "name": "3624-4008-0032 v6",
+      "path": [
+        "3110-0001-0002 (0\\X\\B0) (FOR \\X\\D896mm DRIVE WHEELS) v1:1",
+        "3624-4008-0032 v6:1"
+      ],
+      "position_mm": [
+        -90.5,
+        61.0,
+        16.0
+      ],
+      "rotation": [
+        [
+          1.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -61.0,
+        -90.5,
+        16.0
+      ]
+    },
+    {
+      "id": 34775,
+      "definition": 4321459,
+      "name": "3624-4008-0032 v6",
+      "path": [
+        "3110-0001-0002 (0\\X\\B0) (FOR \\X\\D896mm DRIVE WHEELS) v1:2",
+        "3624-4008-0032 v6:1"
+      ],
+      "position_mm": [
+        95.0,
+        65.0,
+        16.0
+      ],
+      "rotation": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "robot_frame_origin_mm": [
+        -65.0,
+        95.0,
+        16.0
+      ]
+    }
+  ]
+}

@@ -25,25 +25,28 @@ public abstract class ArasakaOpMode extends LinearOpMode {
         RobotSession.Mode mode = mode();
         Clock clock = Clock.SYSTEM;
         HardwareConfig.Drive drive = mode == RobotSession.Mode.TELEOP
-                || mode == RobotSession.Mode.AUTONOMOUS ? RobotSetup.DRIVE : null;
-        HardwareConfig.Flywheel flywheel = mode == RobotSession.Mode.LOCALIZATION
-                ? null : RobotSetup.FLYWHEEL;
+                || mode == RobotSession.Mode.AUTONOMOUS
+                || (mode == RobotSession.Mode.PEDRO_DIAGNOSTIC && RobotSetup.PEDRO_DIAGNOSTIC != null)
+                ? RobotSetup.DRIVE : null;
+        HardwareConfig.Flywheel flywheel = null;
         FtcHardware.TransferFactory transfer = mode == RobotSession.Mode.TELEOP
                 || mode == RobotSession.Mode.AUTONOMOUS || mode == RobotSession.Mode.INTEGRATED_SHOOTER
                 ? RobotSetup.TRANSFER : null;
         String[] benchEncoders = mode == RobotSession.Mode.LOOP_BENCH ? RobotSetup.BENCH_ENCODERS : new String[0];
-        FtcHardware hardware = new FtcHardware(hardwareMap, clock, RobotSetup.CACHE_MODE, drive,
-                RobotSetup.PINPOINT, flywheel, transfer, benchEncoders);
+        FtcHardware hardware = null;
         RobotSession.Controls controls = new RobotSession.Controls();
         Robot robot = null;
         RobotSession session = null;
         RuntimeException runtimeFault = null;
 
         try {
+            flywheel = RobotSetup.flywheel(mode);
             if ((drive != null || RobotSetup.PINPOINT != null || flywheel != null || transfer != null || benchEncoders.length != 0)
                     && ("unconfigured".equals(RobotSetup.MANIFEST_ID) || RobotSetup.MANIFEST_ID.trim().isEmpty())) {
                 throw new IllegalArgumentException("Mapped hardware requires a specific manifest ID");
             }
+            hardware = new FtcHardware(hardwareMap, clock, RobotSetup.CACHE_MODE, drive,
+                    RobotSetup.PINPOINT, flywheel, transfer, benchEncoders);
             session = new RobotSession(mode, clock, hardware, controls, telemetry, drive, flywheel);
             robot = new Robot(clock, session, new LoopProfiler(512, RobotSetup.WORK_DEADLINE_NANOS),
                     RobotSetup.MAX_LOOP_PERIOD_NANOS, RobotSetup.TELEMETRY_PERIOD_NANOS, RobotSetup.PHASE_PROFILING);
@@ -71,7 +74,7 @@ public abstract class ArasakaOpMode extends LinearOpMode {
         } finally {
             if (robot != null) robot.stop();
             try {
-                hardware.close();
+                if (hardware != null) hardware.close();
             } catch (RuntimeException e) {
                 if (runtimeFault == null) runtimeFault = e;
                 else if (e != runtimeFault) runtimeFault.addSuppressed(e);

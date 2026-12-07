@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import com.qualcomm.robotcore.BuildConfig;
+
 import org.firstinspires.ftc.teamcode.commands.ShotSequence;
 import org.firstinspires.ftc.teamcode.core.Robot;
 import org.firstinspires.ftc.teamcode.localization.Pose;
@@ -110,7 +112,8 @@ public final class RunTrace {
         }
         File file = File.createTempFile("arasaka-", ".csv", directory);
         try (BufferedWriter out = new BufferedWriter(new FileWriter(file))) {
-            out.write("# schema=1,sdk=11.1.0,manifest=" + line(manifest) + ",mode=" + line(mode)
+            out.write("# schema=1,sdk=" + BuildConfig.SDK_MAJOR_VERSION + "." + BuildConfig.SDK_MINOR_VERSION
+                    + "." + BuildConfig.SDK_POINT_VERSION + ",manifest=" + line(manifest) + ",mode=" + line(mode)
                     + ",controller=" + candidate + ",cache=" + line(cacheMode) + ",status=" + line(status) + ",dropped=" + dropped
                     + ",retained=" + size + ",capacity=" + timing[0].length);
             out.newLine();

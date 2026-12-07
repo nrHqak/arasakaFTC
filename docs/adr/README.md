@@ -41,3 +41,11 @@ Status applies to the current design and implementation decisions. Use Accepted,
 ## ADR-010. Runtime timing and cache measurement
 
 **Proposed · 2026-12-06.** AUTO is the checked-in comparison baseline. OFF and MANUAL use the same authoritative cache boundary and are configurable. Bench timing records host acquisitions and provisional deadlines, and leaves phase profiling, telemetry and raw logging independently switchable. The finite-period safety ceiling is separate from the diagnostic miss threshold. Physical traces are required for a production cache strategy or timing claim.
+
+## ADR-011. Edgerunner CAD and Pedro 3 ownership
+
+**Accepted for software integration · 2026-12-07.** FTC SDK 12.0.0 and Pedro Core/REV Hub 3.0.1 supersede ADR-008's dependency choice on the integration branch. Pedro's hardware localizer and drivetrain acquire/write during follower execution. Use the SDK-owned Pinpoint snapshot and a pure intent adapter instead. Preserve STOP, the reviewed zero-power behavior, the path handoff and one wheel-power commit. Confirm endpoint and velocity independently of Pedro's busy flag. The trade-off is maintaining the unit/mixer contract against a pinned library. H0/D0, measured Foresight tuning, physical origin, stop, route and G4/G5 evidence are prerequisites for promotion. Use AutoTune in a separate attended bench session. [Migration evidence](../cad/integration-verification.md)
+
+## ADR-012. Edgerunner shared flywheel command
+
+**Accepted for software integration · 2026-12-07.** The CAD identifies two HD Hex motor assemblies and common shaft evidence. For the installed pair, preserve one lead feedback loop, one voltage-to-duty conversion and two independently safe outputs under the same logical owner. Require distinct ports and reviewed evidence for coupling, signs and zero behavior. Candidate A stays on a separate verified single-motor fixture. Candidates B/C/D retain their experimental status and can run on the commissioned pair. Reopen only with paired current, temperature, stop and transfer measurements from S0/S1/S2. [CAD evidence](../cad/README.md)

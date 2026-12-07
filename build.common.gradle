@@ -17,13 +17,11 @@
 
 import java.util.regex.Pattern
 
-apply plugin: 'com.android.application'
-
 def apkStoreFile = System.getenv("APK_SIGNING_STORE_FILE")
 
 android {
 
-    compileSdkVersion 30
+    compileSdk 34
 
     signingConfigs {
         release {

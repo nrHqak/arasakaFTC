@@ -48,6 +48,7 @@ public class RunTraceTest {
 
         File csv = trace.write(temp.getRoot(), "test", "LOOP_BENCH", null, "AUTO", "passive", profiler, null, -1);
         List<String> lines = Files.readAllLines(csv.toPath(), StandardCharsets.UTF_8);
+        assertTrue(lines.get(0).contains("sdk=12.0.0"));
         assertTrue(lines.get(0).contains("dropped=1"));
         assertTrue(lines.get(1).contains("longest_overrun_streak=2"));
         List<String> data = lines.stream().filter(line -> !line.startsWith("#")).collect(Collectors.toList());
