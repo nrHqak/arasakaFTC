@@ -1,0 +1,17 @@
+# Shooter and transfer integration
+
+A regulator changes flywheel response and battery sag. Transfer speed, compression and release geometry change the disturbance on the wheel. An unloaded velocity trace is insufficient to predict successful shots.
+
+| Coordination method | Evidence and trade-off | ARASAKA evaluation |
+| --- | --- | --- |
+| Fixed delays / continuous run | MLP opens a blocker, waits, then feeds at fixed command. Archived DECODE uses a time-bounded latch/intake command. Simple, but a slow wheel or delayed piece can produce blind feeds. | Hold as a baseline under controlled conditions. Confirm actual piece exit and compare good shots/s across identical requested cadences. |
+| Single velocity check | MLP exposes a tolerance check. Ravonics uses a one-sided test. Tech Tigers combines RPM, aim and a shooter mode. | Quantify false readiness near thresholds and after target changes. Residual speed error on either side can matter to the score. |
+| Hysteresis and stable windows | #27570 has separate ready and unready RPM thresholds. A timestamped stability window and a minimum count of distinct fresh samples are proposed additions. A derivative gate can suppress feed when RPM passes through the window rapidly, with sensitivity to noise and filter lag. | Replay noise and stale samples first. Validate the window and any derivative gate against scoring probability and elapsed time. |
+| Piece sensing and jam recovery | Entry/exit sensors identify pieces. Command or current alone cannot confirm departures. Robo Eclipse uses filtered-by-duration current thresholds and distinguishes jam states. Current is useful as a secondary jam signal. | Prefer two beam planes if feasible. A single exit beam plus video can support comparison. Permit one bounded clear attempt initially only if demonstrated safe. Stop on failed clear or ambiguous sensing. |
+| Predictive/adaptive feed | A release predictor uses measured gate-to-wheel transit time and a speed trend. Continuous throughput may win with high inertia and low droop. | Compare fixed, recovery-gated and adaptive cadence after controller study. Use a validated recovery window if transit uncertainty is too large. |
+
+Snapshot target identity at ARM, wait for valid/fresh speed and aim and the ready window, feed one piece, correlate entry and exit, close the gate and measure recovery. A hard fault cuts dependent motion. Cancellation revokes the feed permit and closes the gate in the same tick if communication is available. A missed exit censors flywheel event metrics and counts as a failed transfer attempt. Resuming after a fault requires deliberate rearm.
+
+Calibrate beam location against exit video. Separately log feed request, applied command, entry, exit, score and robot pose. Match mechanical revision, projectile batch/condition, pack condition, timing, compression and alignment within a comparison block. Warm motors consistently and alternate controller order. [Pinned source examples](02-team-code-analysis.md), [three-stage study](../experiments/shooter-controller-comparison.md), [transfer protocol](../experiments/transfer-integration.md).
+
+A narrow readiness band can keep the next shot inside the measured exit-speed envelope. A wider validated band may increase scoring rate when the wheel recovers slowly. Choose using good scores per elapsed burst and confidence in shot/jam rates. Shots within a burst are correlated.

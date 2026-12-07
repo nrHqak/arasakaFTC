@@ -1,0 +1,15 @@
+# Acceptance criteria
+
+There are no measured ARASAKA baselines. The following numeric values are provisional planning targets and screening criteria. Freeze final thresholds before held-out qualification with mechanical, driver and strategy owners. Set safety and legal limits from the hardware and competition requirements.
+
+| Gate | Working criterion | Evidence required |
+| --- | --- | --- |
+| G0 Ownership and stop | Zero unauthorized writes and unsafe feeds in all fault scenarios. On an operating bus, independently force safe commands by the next completed tick after cancellation, including when caching is enabled. Measure actual safe physical state and bound time separately. | Trace, instrumented stop, unplug or write exception and OpMode-transition tests |
+| G1 Timing | Use 20 ms work deadline as an initial profile, screening p99 ≤ 20 ms and <1% misses. Adopt only after verifying sample freshness, drive/shooter response, and accepted holdover strategy for consecutive misses. Capture p99 age and physical latency by sensor. | Five matched repetitions per screening profile and full-load stress match blocks |
+| G2 Stage A | No invalid output, measured steady bias ≤ 2% at screened targets and p95 overshoot ≤ 5% as initial investigation limits. Stable and bounded stop/restart across tested packs. | Characterization report; measured noise and exit-speed tolerance may change the numeric limits |
+| G3 Integrated shooting | Pass safe outputs and held-out score/jam gates first. Working qualification objective ≥95% observed successful attempts and ≤2% jams on representative feed conditions, with burst-level intervals. A challenger should improve good shots/s by at least 5% paired or materially improve recovery or scoring within a preregistered margin, with no reliability regression beyond that margin. | Matched loaded blocks, censored recoveries, full match stress and signed mechanism revision |
+| G4 Localization | Position and yaw budget derived from scoring capture and legal parking envelope. Ground truth p95 endpoint error within agreed position/yaw gates and no unsafe recovery after rejected data. | Paired field tests with confidence, trace evidence for cancel and sensor loss |
+| G5 Autonomous | Working target ≥95% observed on-time complete/park across representative nominal blocks. If making a population claim of ≥95% at two-sided 95% Wilson confidence, the lower bound must be ≥0.95. Minimum 30 rehearsals is screening, not sufficient precision. Park time reserve uses upper-tail measured recovery durations. | Outcome log with complete denominators, score, route versions, uncertainty and fault drills |
+| G6 Release evidence | Reproducible build and pinned dependencies when implemented, current manifests, tested baseline and documented calibration. Score/throughput optimization clears G0–G5 where it applies. | Reviewable source, configuration and experiment record |
+
+Set the exact scoring envelope, load floor, safe RPM, mechanism stop time and strategy thresholds from hardware characterization and current rules. Existing team constants are evidence of an implementation only.
