@@ -2,9 +2,9 @@
 
 FTC robot software foundation and engineering research. [Executive summary](docs/research/00-executive-summary.md) · [Roadmap](docs/research/12-implementation-roadmap.md) · [Decision records](docs/adr/README.md) · [Engineering instructions](AGENTS.md)
 
-The Android project is pinned to the official FTC SDK v11.1 for DECODE. The checked-in hardware manifest is empty. Shooter and drive activation require verified hardware configuration. Controller selection depends on matched physical tests with the integrated shooter and transfer.
+The Edgerunner integration builds against FTC SDK **12.0.0** and Pedro Pathing **3.0.1**. The checked-in hardware manifest is empty. Published CAD geometry is nominal. Drive and shooter activation require verified hardware configuration, and controller selection depends on matched physical tests with the integrated shooter and transfer.
 
-[Build, wiring contracts, OpModes and verification](docs/implementation.md) · [Commissioning audit and procedures](docs/commissioning/code-audit.md)
+[Build, wiring contracts, OpModes and verification](docs/implementation.md) · [Edgerunner CAD geometry](docs/cad/README.md) · [Migration and reproduction](docs/cad/integration-verification.md) · [Commissioning audit and procedures](docs/commissioning/code-audit.md)
 
 ## Research
 

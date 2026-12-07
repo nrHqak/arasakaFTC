@@ -100,10 +100,17 @@ public final class HardwareConfig {
         public final Shooter.Boost boost;
         public final HubPidf hubPidf;
         public final Readiness.Settings readiness;
+        public final String coupledPairEvidence;
 
         public Flywheel(Motor lead, Motor follower, String voltageSensor, VelocityUnits units,
                         Shooter.Candidate candidate, Shooter.Limits limits, VoltagePid.Gains hostGains,
                         Shooter.Boost boost, HubPidf hubPidf, Readiness.Settings readiness) {
+            this(lead, follower, voltageSensor, units, candidate, limits, hostGains, boost, hubPidf, readiness, null);
+        }
+
+        public Flywheel(Motor lead, Motor follower, String voltageSensor, VelocityUnits units,
+                        Shooter.Candidate candidate, Shooter.Limits limits, VoltagePid.Gains hostGains,
+                        Shooter.Boost boost, HubPidf hubPidf, Readiness.Settings readiness, String coupledPairEvidence) {
             if (lead == null || units == null || candidate == null || limits == null
                     || (candidate != Shooter.Candidate.OPEN_LOOP_BENCH && readiness == null)) {
                 throw new IllegalArgumentException("Incomplete flywheel configuration");
@@ -113,6 +120,10 @@ public final class HardwareConfig {
                     || Math.abs(units.toEncoderTicksPerSec(limits.maxTarget))
                     > LynxSetMotorTargetVelocityCommand.apiVelocityLast)) {
                 throw new IllegalArgumentException("Hub PIDF requires one motor, full available firmware duty, explicit gains and valid target range");
+            }
+            if (follower != null && (coupledPairEvidence == null || coupledPairEvidence.trim().isEmpty()
+                    || lead.name.equals(follower.name) || lead.zeroPower != follower.zeroPower)) {
+                throw new IllegalArgumentException("A coupled follower needs a distinct motor, a shared zero behavior and verified shaft/sign evidence");
             }
             this.lead = lead;
             this.follower = follower;
@@ -124,6 +135,14 @@ public final class HardwareConfig {
             this.boost = boost;
             this.hubPidf = hubPidf;
             this.readiness = readiness;
+            this.coupledPairEvidence = coupledPairEvidence;
+        }
+
+        /** The installed Edgerunner shaft is treated as a coupled assembly. */
+        public void requireCoupledPair() {
+            if (follower == null) {
+                throw new IllegalArgumentException("Edgerunner requires a verified coupled pair. SDK PIDF is single-motor-fixture only");
+            }
         }
 
         public Shooter createShooter() {

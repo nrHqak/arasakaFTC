@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.config;
 
 import com.qualcomm.hardware.lynx.LynxModule;
+import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.commands.AutoPlan;
 import org.firstinspires.ftc.teamcode.commands.ShotSequence;
@@ -8,6 +9,7 @@ import org.firstinspires.ftc.teamcode.core.RobotSession;
 import org.firstinspires.ftc.teamcode.diagnostics.BenchPlan;
 import org.firstinspires.ftc.teamcode.hardware.FtcHardware;
 import org.firstinspires.ftc.teamcode.localization.Pose;
+import org.firstinspires.ftc.teamcode.localization.PedroFollower;
 
 /** Bind the physical manifest here after the corresponding mechanisms are verified. */
 public final class RobotSetup {
@@ -17,7 +19,10 @@ public final class RobotSetup {
     public static final HardwareConfig.Commissioning COMMISSIONING = null;
     public static final HardwareConfig.Drive DRIVE = null;
     public static final HardwareConfig.Pinpoint PINPOINT = null;
+    public static final PedroFollower.Settings PEDRO = null;
+    public static final PedroDiagnostic PEDRO_DIAGNOSTIC = null;
     public static final HardwareConfig.Flywheel FLYWHEEL = null;
+    public static final HardwareConfig.Flywheel ISOLATED_SINGLE_MOTOR_FIXTURE = null;
     public static final FtcHardware.TransferFactory TRANSFER = null;
     public static final ShotSequence.Settings SHOT_SEQUENCE = null;
     public static final BenchPlan.Step[] ISOLATED_STEPS = {};
@@ -36,9 +41,39 @@ public final class RobotSetup {
     public static final boolean TELEMETRY_ENABLED = true;
     public static final int TRACE_CAPACITY = 8192;
 
+    /** A physically surveyed test path with a fixture-specific duty ceiling and deadline. */
+    public static final class PedroDiagnostic {
+        public final Path path;
+        public final long timeoutNanos;
+        public final double dutyFraction;
+
+        public PedroDiagnostic(Path path, long timeoutNanos, double dutyFraction, String fixtureEvidence) {
+            PedroFollower.Settings.requireEvidence(fixtureEvidence);
+            if (path == null || timeoutNanos <= 0 || !(dutyFraction > 0 && dutyFraction < 1)) {
+                throw new IllegalArgumentException("A bounded diagnostic path and reduced duty are required");
+            }
+            this.path = path;
+            this.timeoutNanos = timeoutNanos;
+            this.dutyFraction = dutyFraction;
+        }
+    }
+
     /** Return a surveyed reference for the stationary localization test, or leave reset disabled. */
     public static Pose localizationReference() { return null; }
 
-    /** Return a single-use, physically validated plan for the selected field and alignment. */
+    /** Select an explicitly separate fixture only in the isolated test session. */
+    public static HardwareConfig.Flywheel flywheel(RobotSession.Mode mode) {
+        if (mode == RobotSession.Mode.LOCALIZATION || mode == RobotSession.Mode.PEDRO_DIAGNOSTIC) return null;
+        if (mode == RobotSession.Mode.ISOLATED_SHOOTER && ISOLATED_SINGLE_MOTOR_FIXTURE != null) {
+            if (ISOLATED_SINGLE_MOTOR_FIXTURE.follower != null) {
+                throw new IllegalArgumentException("This isolated fixture must contain exactly one independent motor");
+            }
+            return ISOLATED_SINGLE_MOTOR_FIXTURE;
+        }
+        if (FLYWHEEL != null) FLYWHEEL.requireCoupledPair();
+        return FLYWHEEL;
+    }
+
+    /** Compose approved routes with intents.followPedro(...), including a reserved park action. */
     public static AutoPlan autonomous(RobotSession.AutoIntents intents) { return null; }
 }

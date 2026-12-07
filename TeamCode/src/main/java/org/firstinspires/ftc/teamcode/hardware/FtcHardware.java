@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 import org.firstinspires.ftc.teamcode.config.HardwareConfig;
 import org.firstinspires.ftc.teamcode.core.Clock;
 import org.firstinspires.ftc.teamcode.localization.Pose;
@@ -116,9 +117,11 @@ public final class FtcHardware {
         for (int i = 0; i < driveSpecs.length; i++) configureRaw(drive[i], driveSpecs[i]);
         if (flySpec != null) configureFlywheel();
         if (pinpoint != null) {
+            if (pinpoint.getDeviceVersion() < 1) throw new IllegalStateException("Pinpoint firmware unavailable");
             pinpoint.setOffsets(poseSpec.xOffsetMm, poseSpec.yOffsetMm, DistanceUnit.MM);
             pinpoint.setEncoderResolution(poseSpec.ticksPerMm, DistanceUnit.MM);
             pinpoint.setEncoderDirections(poseSpec.xDirection, poseSpec.yDirection);
+            pinpoint.setErrorDetectionType(GoBildaPinpointDriver.ErrorDetectionType.LOCAL_TEST);
             pinpoint.resetPosAndIMU();
         }
     }
@@ -170,11 +173,16 @@ public final class FtcHardware {
 
     public void localize(Pose pose) {
         pose.valid = false;
+        pose.velocityValid = false;
         if (pinpoint == null) return;
         pinpoint.update();
-        if (pinpoint.getDeviceStatus() == GoBildaPinpointDriver.DeviceStatus.READY) {
+        long acquiredNanos = clock.nowNanos();
+        if (pinpoint.getDeviceStatus() == GoBildaPinpointDriver.DeviceStatus.READY && pinpoint.getLoopTime() > 0) {
             pose.set(pinpoint.getPosX(DistanceUnit.METER), pinpoint.getPosY(DistanceUnit.METER),
-                    pinpoint.getHeading(AngleUnit.RADIANS), clock.nowNanos());
+                    pinpoint.getHeading(AngleUnit.RADIANS), acquiredNanos);
+            // Pose and velocity registers are all in the SDK's default bulk read.
+            pose.setVelocity(pinpoint.getVelX(DistanceUnit.METER), pinpoint.getVelY(DistanceUnit.METER),
+                    pinpoint.getHeadingVelocity(UnnormalizedAngleUnit.RADIANS));
         }
     }
 

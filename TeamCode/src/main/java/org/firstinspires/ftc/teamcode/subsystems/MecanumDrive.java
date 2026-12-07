@@ -21,10 +21,18 @@ public final class MecanumDrive {
             out.zero();
             return;
         }
-        out.frontLeft = (forward - left - ccw) / norm;
-        out.frontRight = (forward + left + ccw) / norm;
-        out.rearLeft = (forward + left - ccw) / norm;
-        out.rearRight = (forward - left + ccw) / norm;
+        mixUnscaled(forward, left, ccw, out);
+        out.frontLeft /= norm;
+        out.frontRight /= norm;
+        out.rearLeft /= norm;
+        out.rearRight /= norm;
+    }
+
+    public static void mixUnscaled(double forward, double left, double ccw, Wheels out) {
+        out.frontLeft = forward - left - ccw;
+        out.frontRight = forward + left + ccw;
+        out.rearLeft = forward + left - ccw;
+        out.rearRight = forward - left + ccw;
     }
 
     public static void fieldCentric(double x, double y, double ccw, double headingRad, Wheels out) {

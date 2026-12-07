@@ -102,3 +102,7 @@ lint/tmp/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Private source CAD exports
+*.[sS][tT][eE][pP]
+*.[sS][tT][pP]
